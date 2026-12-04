@@ -73,7 +73,9 @@ function solvePoints(state, steps) {
   if (steps < state.par) points += SCORE.atPar + (state.par - steps) * SCORE.underParPerStep;
   else if (steps === state.par) points += SCORE.atPar;
   else points += SCORE.overPar;
-  return points + state.streak * SCORE.streakPerLevel;
+  // The streak bonus is capped at five levels so one long hot run cannot
+  // outscore everything else in the game.
+  return points + Math.min(state.streak, 5) * SCORE.streakPerLevel;
 }
 
 /**
